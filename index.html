@@ -378,8 +378,8 @@
           </svg>
         </div>
         <span class="text-sm font-semibold text-white mb-1" data-i18n="dropPdfText">اختر ملف PDF أو اسحبه هنا</span>
-        <span class="text-[11px] text-slate-400">CardMonthly_YYYYMM.pdf</span>
-        <input type="file" id="pdfFileInput" accept="application/pdf" class="hidden" onchange="handlePdfUpload(event)">
+        <span class="text-[11px] text-slate-400">CardMonthly_YYYYMM.pdf (يدعم اختيار عدة ملفات)</span>
+        <input type="file" id="pdfFileInput" accept="application/pdf" multiple class="hidden" onchange="handlePdfUpload(event)">
       </label>
 
       <!-- Parsing Status Box -->
@@ -422,64 +422,64 @@
     }
 
     // =========================================================================
-    // 1. CATEGORY DEFINITIONS (Matching Drahim Color Palette & Icons)
+    // 1. CATEGORIES CONFIGURATION (DRAHIM COLOR PALETTE & ICONS)
     // =========================================================================
     const CATEGORIES = {
       restaurants: {
         id: 'restaurants',
-        ar: 'مطاعم ومقاهي',
-        en: 'Restaurants & Cafes',
-        color: '#EC4899', // Vibrant Pink
-        bgTint: 'rgba(236, 72, 153, 0.16)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/><path d="M8 3v5a2 2 0 002 2h0a2 2 0 002-2V3M10 10v11M17 3v18M17 3c1.5 0 2.5 1.5 2.5 4s-1 4-2.5 4"/></svg>`
-      },
-      utilities: {
-        id: 'utilities',
-        ar: 'فواتير واتصالات',
-        en: 'Telecom & Utilities',
-        color: '#06B6D4', // Cyan / Teal
-        bgTint: 'rgba(6, 182, 212, 0.16)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>`
-      },
-      transport: {
-        id: 'transport',
-        ar: 'سفر ونقل',
-        en: 'Travel & Transport',
-        color: '#3B82F6', // Royal Blue
-        bgTint: 'rgba(59, 130, 246, 0.16)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`
+        ar: 'مطاعم',
+        en: 'Restaurants',
+        color: '#EC4899',
+        bgTint: 'rgba(236, 72, 153, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>`
       },
       shopping: {
         id: 'shopping',
         ar: 'تسوق',
         en: 'Shopping',
-        color: '#FACC15', // Vibrant Yellow
-        bgTint: 'rgba(250, 204, 21, 0.16)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>`
-      },
-      groceries: {
-        id: 'groceries',
-        ar: 'مقاضي',
-        en: 'Groceries',
-        color: '#10B981', // Emerald Green
-        bgTint: 'rgba(16, 185, 129, 0.16)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`
+        color: '#FACC15',
+        bgTint: 'rgba(250, 204, 21, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>`
       },
       health: {
         id: 'health',
         ar: 'صحة وعناية',
         en: 'Health & Care',
-        color: '#F43F5E', // Rose Red
-        bgTint: 'rgba(244, 63, 94, 0.16)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+        color: '#F43F5E',
+        bgTint: 'rgba(244, 63, 94, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+      },
+      groceries: {
+        id: 'groceries',
+        ar: 'مقاضي',
+        en: 'Groceries',
+        color: '#10B981',
+        bgTint: 'rgba(16, 185, 129, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`
+      },
+      transport: {
+        id: 'transport',
+        ar: 'نقل',
+        en: 'Transport',
+        color: '#6366F1',
+        bgTint: 'rgba(99, 102, 241, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`
+      },
+      utilities: {
+        id: 'utilities',
+        ar: 'اتصالات وفواتير',
+        en: 'Telecom & Bills',
+        color: '#06B6D4',
+        bgTint: 'rgba(6, 182, 212, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>`
       },
       other: {
         id: 'other',
         ar: 'أخرى',
         en: 'Other',
-        color: '#94A3B8', // Slate Gray
-        bgTint: 'rgba(148, 163, 184, 0.15)',
-        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+        color: '#94A3B8',
+        bgTint: 'rgba(148, 163, 184, 0.14)',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
       }
     };
 
@@ -569,14 +569,34 @@
     };
 
     // =========================================================================
-    // 3. APP STATE & LOCALSTORAGE PERSISTENCE
+    // 3. APP STATE, CHRONOLOGICAL SORTING & LOCALSTORAGE PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = 'drahim_statement_analyzer_v1';
+    const ALT_STORAGE_KEYS = ['cct_statements_v1', 'drahim_statement_analyzer_v1'];
+
+    const MONTH_MAP = {
+      JANUARY: 0, JAN: 0,
+      FEBRUARY: 1, FEB: 1,
+      MARCH: 2, MAR: 2,
+      APRIL: 3, APR: 3,
+      MAY: 4,
+      JUNE: 5, JUN: 5,
+      JULY: 6, JUL: 6,
+      AUGUST: 7, AUG: 7,
+      SEPTEMBER: 8, SEP: 8, SEPT: 8,
+      OCTOBER: 9, OCT: 9,
+      NOVEMBER: 10, NOV: 10,
+      DECEMBER: 11, DEC: 11
+    };
+
+    const MONTH_NAMES_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    const MONTH_NAMES_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
     let state = {
       lang: 'ar',
       timeframe: 'monthly', // 'weekly' | 'monthly' | 'yearly'
       weekIndex: 2, // 0..4 weeks inside statement month
+      selectedYear: 2025,
       cardFilter: 'ALL', // 'ALL' | 'PRIMARY' | 'SUPPLEMENTARY'
       activeStatementId: 'default_oct_2025',
       statements: [DEFAULT_OCTOBER_2025_STATEMENT],
@@ -584,29 +604,114 @@
       modalCategory: 'ALL'
     };
 
+    function getStatementYearMonth(stmt) {
+      // 1. Try parsing statementMonth string e.g. "OCTOBER, 2025" or "AUGUST 2026"
+      if (stmt.statementMonth) {
+        const m = String(stmt.statementMonth).toUpperCase().match(/\b(JANUARY|JAN|FEBRUARY|FEB|MARCH|MAR|APRIL|APR|MAY|JUNE|JUN|JULY|JUL|AUGUST|AUG|SEPTEMBER|SEPT|SEP|OCTOBER|OCT|NOVEMBER|NOV|DECEMBER|DEC)[,\s\-_/]*(20\d{2})\b/);
+        if (m && MONTH_MAP[m[1]] !== undefined) {
+          return { year: parseInt(m[2], 10), monthIndex: MONTH_MAP[m[1]] };
+        }
+        const mRev = String(stmt.statementMonth).toUpperCase().match(/\b(20\d{2})[,\s\-_/]*(JANUARY|JAN|FEBRUARY|FEB|MARCH|MAR|APRIL|APR|MAY|JUNE|JUN|JULY|JUL|AUGUST|AUG|SEPTEMBER|SEPT|SEP|OCTOBER|OCT|NOVEMBER|NOV|DECEMBER|DEC)\b/);
+        if (mRev && MONTH_MAP[mRev[2]] !== undefined) {
+          return { year: parseInt(mRev[1], 10), monthIndex: MONTH_MAP[mRev[2]] };
+        }
+      }
+      // 2. Fallback to majority transaction date YYYY-MM-DD
+      if (Array.isArray(stmt.transactions) && stmt.transactions.length > 0) {
+        const counts = {};
+        stmt.transactions.forEach(tx => {
+          if (tx.date && /^\d{4}-\d{2}-\d{2}$/.test(tx.date)) {
+            const ym = tx.date.slice(0, 7);
+            counts[ym] = (counts[ym] || 0) + 1;
+          }
+        });
+        const bestYm = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+        if (bestYm) {
+          const [yStr, mStr] = bestYm.split('-');
+          return { year: parseInt(yStr, 10), monthIndex: parseInt(mStr, 10) - 1 };
+        }
+      }
+      return { year: 2025, monthIndex: 9 };
+    }
+
+    function normalizeAndSortStatements(list) {
+      if (!Array.isArray(list) || list.length === 0) {
+        return [JSON.parse(JSON.stringify(DEFAULT_OCTOBER_2025_STATEMENT))];
+      }
+      // Deduplicate by (year, monthIndex), preferring user-uploaded or richer entries
+      const byPeriod = new Map();
+      list.forEach(stmt => {
+        const { year, monthIndex } = getStatementYearMonth(stmt);
+        const key = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+        const fullMonthEn = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'][monthIndex];
+        const normalized = {
+          ...stmt,
+          year,
+          monthIndex,
+          statementMonth: `${fullMonthEn}, ${year}`,
+          statementMonthAr: `${MONTH_NAMES_AR[monthIndex]} ${year}`
+        };
+        // Keep latest entry for that month/year (unless replacing with empty)
+        if (!byPeriod.has(key) || (normalized.transactions && normalized.transactions.length > 0)) {
+          byPeriod.set(key, normalized);
+        }
+      });
+
+      return Array.from(byPeriod.values()).sort((a, b) => {
+        if (a.year !== b.year) return a.year - b.year;
+        return a.monthIndex - b.monthIndex;
+      });
+    }
+
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed.statements && parsed.statements.length > 0) {
-            state.statements = parsed.statements;
-            state.activeStatementId = parsed.activeStatementId || state.statements[0].id;
+        let loadedStatements = null;
+        let loadedActiveId = null;
+        let loadedLang = null;
+
+        for (const key of ALT_STORAGE_KEYS) {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            loadedStatements = parsed;
+            break;
+          } else if (parsed && Array.isArray(parsed.statements) && parsed.statements.length > 0) {
+            loadedStatements = parsed.statements;
+            loadedActiveId = parsed.activeStatementId || null;
+            loadedLang = parsed.lang || null;
+            break;
           }
-          if (parsed.lang) state.lang = parsed.lang;
         }
+
+        if (loadedStatements) {
+          state.statements = normalizeAndSortStatements(loadedStatements);
+          const found = state.statements.find(s => s.id === loadedActiveId);
+          state.activeStatementId = found ? found.id : state.statements[state.statements.length - 1].id;
+        } else {
+          state.statements = normalizeAndSortStatements([DEFAULT_OCTOBER_2025_STATEMENT]);
+          state.activeStatementId = state.statements[0].id;
+        }
+
+        if (loadedLang) state.lang = loadedLang;
+        const activeStmt = getCurrentStatement();
+        state.selectedYear = activeStmt?.year || 2025;
       } catch (e) {
         console.warn('Could not read localStorage:', e);
+        state.statements = normalizeAndSortStatements([DEFAULT_OCTOBER_2025_STATEMENT]);
       }
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        state.statements = normalizeAndSortStatements(state.statements);
+        const payload = JSON.stringify({
           lang: state.lang,
           activeStatementId: state.activeStatementId,
           statements: state.statements
-        }));
+        });
+        localStorage.setItem(STORAGE_KEY, payload);
+        localStorage.setItem('cct_statements_v1', payload);
       } catch (e) {
         console.warn('Could not save to localStorage:', e);
       }
@@ -614,6 +719,11 @@
 
     function getCurrentStatement() {
       return state.statements.find(s => s.id === state.activeStatementId) || state.statements[0];
+    }
+
+    function getAvailableYears() {
+      const years = Array.from(new Set(state.statements.map(s => getStatementYearMonth(s).year))).sort((a, b) => a - b);
+      return years.length > 0 ? years : [2025];
     }
 
     // =========================================================================
@@ -713,17 +823,15 @@
     // 5. FILTERING, WEEKS & ANALYTICS ENGINE
     // =========================================================================
     function getStatementWeeks(stmt) {
-      // Find year & month from transactions
-      const sampleDate = stmt.transactions[0]?.date || '2025-10-12';
-      const [yearStr, monthStr] = sampleDate.split('-');
-      const year = parseInt(yearStr, 10);
-      const month = parseInt(monthStr, 10); // 1-based
+      const { year, monthIndex } = getStatementYearMonth(stmt);
+      const month = monthIndex + 1; // 1-based
+      const yearStr = String(year);
+      const monthStr = String(month).padStart(2, '0');
       const daysInMonth = new Date(year, month, 0).getDate();
 
       const monthNamesAr = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
       const monthNamesEn = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      // Build 5 clean week buckets covering the month
       const ranges = [
         { start: 1, end: 7 },
         { start: 8, end: 14 },
@@ -741,12 +849,22 @@
       });
     }
 
+    function getYearlyStatements(year) {
+      return state.statements.filter(s => getStatementYearMonth(s).year === year);
+    }
+
     function getFilteredTransactions() {
+      if (state.timeframe === 'yearly') {
+        const yearStmts = getYearlyStatements(state.selectedYear);
+        const allYearTxs = yearStmts.flatMap(s => s.transactions || []);
+        return allYearTxs.filter(tx => state.cardFilter === 'ALL' || tx.card === state.cardFilter);
+      }
+
       const stmt = getCurrentStatement();
       const weeks = getStatementWeeks(stmt);
       const activeWeek = weeks[state.weekIndex] || weeks[0];
 
-      return stmt.transactions.filter(tx => {
+      return (stmt.transactions || []).filter(tx => {
         if (state.cardFilter !== 'ALL' && tx.card !== state.cardFilter) return false;
         if (state.timeframe === 'weekly' && activeWeek) {
           return tx.date >= activeWeek.startISO && tx.date <= activeWeek.endISO;
@@ -763,7 +881,6 @@
     // 6. UI RENDERERS
     // =========================================================================
     function renderAll() {
-      // Apply static i18n strings
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (I18N[state.lang][key]) {
@@ -771,17 +888,29 @@
         }
       });
 
+      const availableYears = getAvailableYears();
+      if (!availableYears.includes(state.selectedYear)) {
+        state.selectedYear = availableYears[availableYears.length - 1];
+      }
+
       const stmt = getCurrentStatement();
       const weeks = getStatementWeeks(stmt);
       if (state.weekIndex >= weeks.length) state.weekIndex = weeks.length - 1;
 
       // Update Header Subtitle
       const cardTag = state.cardFilter === 'ALL' ? '*0952 / *6293' : (state.cardFilter === 'PRIMARY' ? '*0952' : '*6293');
-      document.getElementById('headerSubtitle').textContent = state.lang === 'ar'
-        ? `${stmt.statementMonthAr || stmt.statementMonth} • الراجحي ${cardTag}`
-        : `${stmt.statementMonth} • Al Rajhi ${cardTag}`;
+      if (state.timeframe === 'yearly') {
+        const countMonths = getYearlyStatements(state.selectedYear).length;
+        document.getElementById('headerSubtitle').textContent = state.lang === 'ar'
+          ? `سنة ${state.selectedYear} (${countMonths} كشوفات) • الراجحي ${cardTag}`
+          : `Year ${state.selectedYear} (${countMonths} statements) • Al Rajhi ${cardTag}`;
+      } else {
+        document.getElementById('headerSubtitle').textContent = state.lang === 'ar'
+          ? `${stmt.statementMonthAr || stmt.statementMonth} • الراجحي ${cardTag}`
+          : `${stmt.statementMonth} • Al Rajhi ${cardTag}`;
+      }
 
-      // Update Statement Selector Dropdown
+      // Update Chronologically Sorted Statement Selector Dropdown
       const selector = document.getElementById('statementSelector');
       selector.innerHTML = state.statements.map(s =>
         `<option value="${s.id}" ${s.id === stmt.id ? 'selected' : ''}>${s.statementMonth}</option>`
@@ -806,15 +935,20 @@
         prevBtn.style.opacity = state.weekIndex > 0 ? '1' : '0.35';
         nextBtn.style.opacity = state.weekIndex < weeks.length - 1 ? '1' : '0.35';
       } else if (state.timeframe === 'monthly') {
+        const curIdx = state.statements.findIndex(s => s.id === state.activeStatementId);
         periodLabelEl.textContent = state.lang === 'ar'
           ? `1 — ${weeks[0]?.daysInMonth || 31} ${stmt.statementMonthAr || stmt.statementMonth}`
           : `${stmt.statementMonth} (Full Cycle)`;
-        prevBtn.style.opacity = state.statements.length > 1 ? '1' : '0.35';
-        nextBtn.style.opacity = state.statements.length > 1 ? '1' : '0.35';
+        prevBtn.style.opacity = curIdx > 0 ? '1' : '0.35';
+        nextBtn.style.opacity = curIdx < state.statements.length - 1 ? '1' : '0.35';
       } else {
-        periodLabelEl.textContent = state.lang === 'ar' ? 'السنة المالية 2025' : 'Full Year 2025';
-        prevBtn.style.opacity = '0.35';
-        nextBtn.style.opacity = '0.35';
+        const yrIdx = availableYears.indexOf(state.selectedYear);
+        const yearStmts = getYearlyStatements(state.selectedYear);
+        periodLabelEl.textContent = state.lang === 'ar'
+          ? `السنة المالية ${state.selectedYear} (${yearStmts.length} أشهر)`
+          : `Calendar Year ${state.selectedYear} (${yearStmts.length} Months)`;
+        prevBtn.style.opacity = yrIdx > 0 ? '1' : '0.35';
+        nextBtn.style.opacity = yrIdx < availableYears.length - 1 ? '1' : '0.35';
       }
 
       // Hero Spend & Metrics
@@ -822,9 +956,16 @@
       document.getElementById('totalCreditsValue').textContent = formatCurrency(totalCredits);
 
       // Daily Average Spend
-      const daysDivisor = state.timeframe === 'weekly'
-        ? ((weeks[state.weekIndex]?.end - weeks[state.weekIndex]?.start + 1) || 7)
-        : (weeks[0]?.daysInMonth || 31);
+      let daysDivisor = weeks[0]?.daysInMonth || 31;
+      if (state.timeframe === 'weekly') {
+        daysDivisor = (weeks[state.weekIndex]?.end - weeks[state.weekIndex]?.start + 1) || 7;
+      } else if (state.timeframe === 'yearly') {
+        const yearStmts = getYearlyStatements(state.selectedYear);
+        daysDivisor = yearStmts.reduce((acc, s) => {
+          const { year, monthIndex } = getStatementYearMonth(s);
+          return acc + new Date(year, monthIndex + 1, 0).getDate();
+        }, 0) || 30;
+      }
       const dailyAvg = totalSpend / daysDivisor;
       document.getElementById('dailyAvgValue').textContent = formatCurrency(dailyAvg);
 
@@ -851,6 +992,12 @@
             ? `بداية دورة كشف الحساب (${debits.length} عملية)`
             : `Start of statement cycle (${debits.length} transactions)`;
         }
+      } else if (state.timeframe === 'yearly') {
+        const yearStmts = getYearlyStatements(state.selectedYear);
+        const monthlyAvg = yearStmts.length > 0 ? (totalSpend / yearStmts.length) : totalSpend;
+        compText.textContent = state.lang === 'ar'
+          ? `متوسط الصرف الشهري في ${state.selectedYear}: ${formatCurrency(monthlyAvg)} ﷼ (${debits.length} عملية)`
+          : `${state.selectedYear} Monthly Avg: ${formatCurrency(monthlyAvg)} SAR (${debits.length} transactions)`;
       } else {
         const coverage = totalSpend > 0 ? ((totalCredits / totalSpend) * 100).toFixed(1) : '100';
         compText.textContent = state.lang === 'ar'
@@ -862,7 +1009,7 @@
       renderStackedChart(debits, weeks);
       renderCategoryBreakdown(debits, totalSpend);
       renderTopMerchants(debits);
-      renderPreviewTransactions(debits);
+      renderPreviewTransactions(debits, filteredTxs.length);
     }
 
     function renderStackedChart(debits, weeks) {
@@ -872,7 +1019,6 @@
       let buckets = [];
 
       if (state.timeframe === 'weekly') {
-        // 7 days of the selected week (Sat..Fri or chronological 7 days of week bucket)
         const wk = weeks[state.weekIndex] || weeks[0];
         const dayNamesAr = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
         const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -888,33 +1034,36 @@
             txs: debits.filter(t => t.date === iso)
           });
         }
-        // Pad to 7 columns if last week of month has fewer days
         while (buckets.length < 7) {
           buckets.push({ key: `pad-${buckets.length}`, label: '-', txs: [] });
         }
       } else if (state.timeframe === 'monthly') {
-        // 5 Weeks across October 2025
         buckets = weeks.map((wk, idx) => ({
           key: `wk-${idx}`,
           label: state.lang === 'ar' ? `أسبوع ${idx + 1}` : `Wk ${idx + 1}`,
           txs: debits.filter(t => t.date >= wk.startISO && t.date <= wk.endISO)
         }));
       } else {
-        // Yearly view: show last 6 months / statement months
-        const monthsAr = ['مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر'];
-        const monthsEn = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
-        buckets = monthsAr.map((mAr, i) => ({
-          key: `m-${i}`,
-          label: state.lang === 'ar' ? mAr : monthsEn[i],
-          txs: i === 5 ? debits : []
-        }));
+        // Yearly view: All 12 months (Jan..Dec) for state.selectedYear, pulling from each month's uploaded statement
+        const yearStmts = getYearlyStatements(state.selectedYear);
+        buckets = Array.from({ length: 12 }, (_, mIdx) => {
+          const matchingStmt = yearStmts.find(s => getStatementYearMonth(s).monthIndex === mIdx);
+          const monthTxs = matchingStmt
+            ? (matchingStmt.transactions || []).filter(t => t.type === 'DEBIT' && (state.cardFilter === 'ALL' || t.card === state.cardFilter))
+            : [];
+          return {
+            key: `${state.selectedYear}-${mIdx}`,
+            monthIndex: mIdx,
+            statementId: matchingStmt ? matchingStmt.id : null,
+            label: state.lang === 'ar' ? MONTH_NAMES_AR[mIdx] : MONTH_NAMES_EN[mIdx],
+            txs: monthTxs
+          };
+        });
       }
 
-      // Set grid columns to match bucket count
       barsContainer.style.gridTemplateColumns = `repeat(${buckets.length}, minmax(0, 1fr))`;
       labelsContainer.style.gridTemplateColumns = `repeat(${buckets.length}, minmax(0, 1fr))`;
 
-      // Calculate max stacked height
       const bucketTotals = buckets.map(b => b.txs.reduce((s, x) => s + x.amount, 0));
       const rawMax = Math.max(...bucketTotals, 100);
       const niceMax = Math.ceil(rawMax / 100) * 100;
@@ -922,24 +1071,23 @@
       document.getElementById('yAxisMax').textContent = formatCurrency(niceMax);
       document.getElementById('yAxisMid').textContent = formatCurrency(niceMax / 2);
 
-      // Render Bars
+      const barWidthClass = state.timeframe === 'yearly' ? 'w-3 sm:w-5' : 'w-6 sm:w-8';
+
       barsContainer.innerHTML = buckets.map((bucket, bIdx) => {
         const total = bucketTotals[bIdx];
         if (total <= 0) {
           return `
             <div class="flex flex-col items-center justify-end h-full group">
-              <div class="w-6 sm:w-8 h-1.5 rounded-t-md bg-white/5"></div>
+              <div class="${barWidthClass} h-1.5 rounded-t-md bg-white/5"></div>
             </div>
           `;
         }
 
-        // Group bucket transactions by category
         const catSums = {};
         bucket.txs.forEach(tx => {
           catSums[tx.category] = (catSums[tx.category] || 0) + tx.amount;
         });
 
-        // Sort categories consistently for clean stacking
         const orderedCats = Object.keys(catSums).sort((a, b) => catSums[b] - catSums[a]);
         const totalHeightPct = Math.min((total / niceMax) * 100, 100);
 
@@ -954,28 +1102,30 @@
         }).join('');
 
         return `
-          <div onclick="handleBarClick(${bIdx})" class="flex flex-col items-center justify-end h-full cursor-pointer group relative">
-            <!-- Hover Tooltip -->
+          <div onclick="handleBarClick(${bIdx}, '${bucket.statementId || ''}')" class="flex flex-col items-center justify-end h-full cursor-pointer group relative">
             <div class="opacity-0 group-hover:opacity-100 pointer-events-none transition absolute -top-7 bg-[#252936] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-lg whitespace-nowrap z-10" dir="ltr">
-              ${formatCurrency(total)}
+              ${bucket.label}: ${formatCurrency(total)}
             </div>
-            <div style="height: ${Math.max(totalHeightPct, 6)}%;" class="w-6 sm:w-8 flex flex-col overflow-hidden transition-transform group-hover:scale-105">
+            <div style="height: ${Math.max(totalHeightPct, 6)}%;" class="${barWidthClass} flex flex-col overflow-hidden transition-transform group-hover:scale-105">
               ${segmentsHtml}
             </div>
           </div>
         `;
       }).join('');
 
-      // Render X-Axis Labels
       labelsContainer.innerHTML = buckets.map(b => `
-        <div class="truncate text-[10px] sm:text-[11px] font-medium text-slate-400">${b.label}</div>
+        <div class="truncate ${state.timeframe === 'yearly' ? 'text-[9px] sm:text-[10px]' : 'text-[10px] sm:text-[11px]'} font-medium text-slate-400">${b.label}</div>
       `).join('');
     }
 
-    function handleBarClick(bucketIdx) {
+    function handleBarClick(bucketIdx, statementId) {
       if (state.timeframe === 'monthly') {
         state.weekIndex = bucketIdx;
         setTimeframe('weekly');
+      } else if (state.timeframe === 'yearly' && statementId) {
+        state.activeStatementId = statementId;
+        state.weekIndex = 0;
+        setTimeframe('monthly');
       }
     }
 
@@ -1096,10 +1246,10 @@
       }).join('');
     }
 
-    function renderPreviewTransactions(debits) {
+    function renderPreviewTransactions(debits, totalFilteredCount) {
       const container = document.getElementById('previewTransactionsContainer');
       const stmt = getCurrentStatement();
-      const totalCount = stmt.transactions.length;
+      const totalCount = state.timeframe === 'yearly' ? totalFilteredCount : stmt.transactions.length;
       const exploreBtn = document.querySelector('[data-i18n="exploreAll"]');
       if (exploreBtn) {
         exploreBtn.textContent = state.lang === 'ar' ? `تصفح الكل (${totalCount})` : `Explore All (${totalCount})`;
@@ -1186,31 +1336,51 @@
         }
       } else if (state.timeframe === 'monthly' && state.statements.length > 1) {
         const curIdx = state.statements.findIndex(s => s.id === state.activeStatementId);
-        const nextStmtIdx = (curIdx + delta + state.statements.length) % state.statements.length;
-        state.activeStatementId = state.statements[nextStmtIdx].id;
-        saveState();
-        renderAll();
+        const nextStmtIdx = curIdx + delta;
+        if (nextStmtIdx >= 0 && nextStmtIdx < state.statements.length) {
+          state.activeStatementId = state.statements[nextStmtIdx].id;
+          state.selectedYear = getStatementYearMonth(state.statements[nextStmtIdx]).year;
+          state.weekIndex = 0;
+          saveState();
+          renderAll();
+        }
+      } else if (state.timeframe === 'yearly') {
+        const years = getAvailableYears();
+        const curYrIdx = years.indexOf(state.selectedYear);
+        const nextYrIdx = curYrIdx + delta;
+        if (nextYrIdx >= 0 && nextYrIdx < years.length) {
+          state.selectedYear = years[nextYrIdx];
+          // Also sync activeStatementId to a statement in that year
+          const yrStmt = getYearlyStatements(state.selectedYear)[0];
+          if (yrStmt) state.activeStatementId = yrStmt.id;
+          saveState();
+          renderAll();
+        }
       }
     }
 
     function switchStatement(stmtId) {
       state.activeStatementId = stmtId;
+      state.selectedYear = getStatementYearMonth(getCurrentStatement()).year;
       state.weekIndex = 0;
       saveState();
       renderAll();
     }
 
     function changeTransactionCategory(txId, newCategory) {
-      const stmt = getCurrentStatement();
-      const tx = stmt.transactions.find(item => item.id === txId);
-      if (tx) {
-        tx.category = newCategory;
-        saveState();
-        renderAll();
-        if (!document.getElementById('transactionsModal').classList.contains('hidden')) {
-          renderModalTransactions();
+      // Search across all statements so edits in Yearly view persist too
+      for (const stmt of state.statements) {
+        const tx = (stmt.transactions || []).find(item => item.id === txId);
+        if (tx) {
+          tx.category = newCategory;
+          saveState();
+          renderAll();
+          if (!document.getElementById('transactionsModal').classList.contains('hidden')) {
+            renderModalTransactions();
+          }
+          showToast(state.lang === 'ar' ? 'تم تحديث تصنيف العملية' : 'Category updated');
+          return;
         }
-        showToast(state.lang === 'ar' ? 'تم تحديث تصنيف العملية' : 'Category updated');
       }
     }
 
@@ -1256,11 +1426,13 @@
     }
 
     function renderModalTransactions() {
-      const stmt = getCurrentStatement();
+      const sourceTxs = state.timeframe === 'yearly'
+        ? getYearlyStatements(state.selectedYear).flatMap(s => s.transactions || [])
+        : (getCurrentStatement().transactions || []);
       const query = document.getElementById('txSearchInput').value.trim().toLowerCase();
       const catFilter = document.getElementById('modalCategoryFilter').value;
 
-      const list = stmt.transactions.filter(tx => {
+      const list = sourceTxs.filter(tx => {
         if (state.cardFilter !== 'ALL' && tx.card !== state.cardFilter) return false;
         if (state.modalTxType === 'DEBITS' && tx.type !== 'DEBIT') return false;
         if (state.modalTxType === 'CREDITS' && tx.type !== 'CREDIT') return false;
@@ -1357,58 +1529,92 @@
     }
 
     async function handlePdfUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
 
       const statusBox = document.getElementById('uploadStatusBox');
       const statusText = document.getElementById('uploadStatusText');
       statusBox.classList.remove('hidden');
-      statusText.textContent = state.lang === 'ar' ? 'جاري قراءة ملف PDF وتحليل العمليات...' : 'Reading PDF & extracting transactions...';
+
+      let importedCount = 0;
+      let totalTxCount = 0;
+      let lastImportedStmt = null;
 
       try {
-        const arrayBuffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          statusText.textContent = state.lang === 'ar'
+            ? `جاري قراءة ملف (${i + 1} من ${files.length}): ${file.name}...`
+            : `Parsing file (${i + 1}/${files.length}): ${file.name}...`;
 
-        let fullText = '';
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const page = await pdf.getPage(pageNum);
-          const content = await page.getTextContent();
-          const strings = content.items.map(item => item.str);
-          fullText += `\n--- PAGE ${pageNum} ---\n` + strings.join(' ');
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+          let fullText = '';
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const content = await page.getTextContent();
+            const strings = content.items.map(item => item.str);
+            fullText += `\n--- PAGE ${pageNum} ---\n` + strings.join(' ');
+          }
+
+          const parsedStatement = parseAlRajhiStatementText(fullText, file.name);
+          if (parsedStatement.transactions.length > 0) {
+            const { year, monthIndex } = getStatementYearMonth(parsedStatement);
+            const existingIdx = state.statements.findIndex(s => {
+              const ym = getStatementYearMonth(s);
+              return ym.year === year && ym.monthIndex === monthIndex;
+            });
+            if (existingIdx >= 0) {
+              state.statements[existingIdx] = parsedStatement;
+            } else {
+              state.statements.push(parsedStatement);
+            }
+            importedCount++;
+            totalTxCount += parsedStatement.transactions.length;
+            lastImportedStmt = parsedStatement;
+          }
         }
 
-        const parsedStatement = parseAlRajhiStatementText(fullText, file.name);
-        if (parsedStatement.transactions.length === 0) {
+        if (importedCount === 0) {
           statusText.textContent = state.lang === 'ar'
-            ? 'لم يتم العثور على عمليات واضحة في الملف. تأكد أنه كشف حساب بطاقة ائتمانية.'
-            : 'No standard transactions found in this PDF.';
+            ? 'لم يتم العثور على عمليات واضحة في الملفات. تأكد أنها كشوفات بطاقة ائتمانية.'
+            : 'No standard transactions found in uploaded PDF(s).';
           return;
         }
 
-        // Save or replace statement with same ID
-        const existingIdx = state.statements.findIndex(s => s.id === parsedStatement.id);
-        if (existingIdx >= 0) {
-          state.statements[existingIdx] = parsedStatement;
-        } else {
-          state.statements.unshift(parsedStatement);
+        state.statements = normalizeAndSortStatements(state.statements);
+        if (lastImportedStmt) {
+          const ym = getStatementYearMonth(lastImportedStmt);
+          const matched = state.statements.find(s => {
+            const sYm = getStatementYearMonth(s);
+            return sYm.year === ym.year && sYm.monthIndex === ym.monthIndex;
+          });
+          if (matched) {
+            state.activeStatementId = matched.id;
+            state.selectedYear = matched.year;
+          }
         }
-        state.activeStatementId = parsedStatement.id;
         state.weekIndex = 0;
         saveState();
         renderAll();
 
         statusText.textContent = state.lang === 'ar'
-          ? `تم بنجاح استخراج ${parsedStatement.transactions.length} عملية!`
-          : `Successfully extracted ${parsedStatement.transactions.length} transactions!`;
+          ? `تم بنجاح استيراد ${importedCount} كشف (${totalTxCount} عملية) وترتيبها زمنياً!`
+          : `Imported ${importedCount} statement(s) (${totalTxCount} transactions) in chronological order!`;
 
         setTimeout(() => {
           closeModal('uploadModal');
-          showToast(state.lang === 'ar' ? `تم تحميل كشف ${parsedStatement.statementMonth}` : `Loaded ${parsedStatement.statementMonth}`);
-        }, 900);
+          showToast(state.lang === 'ar'
+            ? `تم تحديث ${importedCount} كشف بنجاح`
+            : `Successfully imported ${importedCount} statement(s)`);
+        }, 950);
 
       } catch (err) {
         console.error('PDF Parse Error:', err);
         statusText.textContent = state.lang === 'ar' ? 'حدث خطأ أثناء قراءة ملف PDF.' : 'Error parsing PDF file.';
+      } finally {
+        event.target.value = '';
       }
     }
 
