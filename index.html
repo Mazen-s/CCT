@@ -527,7 +527,9 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-[#222634] border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl">
+  <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-[#222634] border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-3">
+    <span id="toastMessage"></span>
+    <button id="toastUndoBtn" onclick="undoLastDelete()" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-bold transition">تراجع</button>
   </div>
 
   <script>
@@ -1471,12 +1473,19 @@
         : `<span class="px-1.5 py-0.5 rounded bg-slate-700/50 text-slate-400 text-[10px]">${t('primaryBadge')}</span>`;
 
       return `
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#1B1E28] border border-white/[0.04] hover:border-white/10 transition">
-          <div class="flex flex-col items-start" dir="ltr">
-            <span class="text-sm font-bold ${isCredit ? 'text-emerald-400' : 'text-white'}">
-              ${isCredit ? '+' : ''}${formatCurrency(tx.amount)} <span class="text-xs font-normal text-slate-400">SAR</span>
-            </span>
-            <span class="text-[10px] text-slate-500 mt-0.5">${tx.displayDate}</span>
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#1B1E28] border border-white/[0.04] hover:border-white/10 transition group">
+          <div class="flex items-center gap-2">
+            <button onclick="deleteTransaction('${tx.id}', event)" title="${state.lang === 'ar' ? 'حذف العملية' : 'Delete transaction'}" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 flex items-center justify-center transition active:scale-90 shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+            <div class="flex flex-col items-start" dir="ltr">
+              <span class="text-sm font-bold ${isCredit ? 'text-emerald-400' : 'text-white'}">
+                ${isCredit ? '+' : ''}${formatCurrency(tx.amount)} <span class="text-xs font-normal text-slate-400">SAR</span>
+              </span>
+              <span class="text-[10px] text-slate-500 mt-0.5">${tx.displayDate}</span>
+            </div>
           </div>
 
           <div class="flex items-center gap-2.5 text-end">
@@ -1585,6 +1594,44 @@
           showToast(state.lang === 'ar' ? 'تم تحديث تصنيف العملية' : 'Category updated');
           return;
         }
+      }
+    }
+
+    let lastDeletedTxRecord = null;
+
+    function deleteTransaction(txId, event) {
+      if (event) event.stopPropagation();
+      for (const stmt of state.statements) {
+        const idx = (stmt.transactions || []).findIndex(item => item.id === txId);
+        if (idx !== -1) {
+          const [removed] = stmt.transactions.splice(idx, 1);
+          lastDeletedTxRecord = { statementId: stmt.id, index: idx, tx: removed };
+          saveState();
+          renderAll();
+          if (!document.getElementById('transactionsModal').classList.contains('hidden')) {
+            renderModalTransactions();
+          }
+          showToast(
+            state.lang === 'ar' ? `تم حذف "${removed.merchant}"` : `Deleted "${removed.merchant}"`,
+            true
+          );
+          return;
+        }
+      }
+    }
+
+    function undoLastDelete() {
+      if (!lastDeletedTxRecord) return;
+      const stmt = state.statements.find(s => s.id === lastDeletedTxRecord.statementId);
+      if (stmt) {
+        stmt.transactions.splice(lastDeletedTxRecord.index, 0, lastDeletedTxRecord.tx);
+        lastDeletedTxRecord = null;
+        saveState();
+        renderAll();
+        if (!document.getElementById('transactionsModal').classList.contains('hidden')) {
+          renderModalTransactions();
+        }
+        document.getElementById('toastBanner').classList.add('hidden');
       }
     }
 
@@ -1798,11 +1845,23 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    function showToast(msg) {
+    let toastTimer = null;
+    function showToast(msg, allowUndo = false) {
       const toast = document.getElementById('toastBanner');
-      toast.textContent = msg;
+      const msgEl = document.getElementById('toastMessage');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      if (msgEl) msgEl.textContent = msg;
+      if (undoBtn) {
+        undoBtn.textContent = state.lang === 'ar' ? 'تراجع' : 'Undo';
+        if (allowUndo) {
+          undoBtn.classList.remove('hidden');
+        } else {
+          undoBtn.classList.add('hidden');
+        }
+      }
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 3000);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), allowUndo ? 5000 : 3000);
     }
 
     // =========================================================================
